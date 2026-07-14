@@ -19,8 +19,7 @@ class EmployeeSalary:
     
     @classmethod
     def set_hourly_payment(cls, new_hourly_payment):
-         if new_hourly_payment > 0:
-             cls.hourly_payment = new_hourly_payment
+        cls.hourly_payment = new_hourly_payment
          
          
     def salary(self):
