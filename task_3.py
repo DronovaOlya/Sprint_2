@@ -20,7 +20,7 @@ class PointsForMeters:
     points = 0
 
     @staticmethod
-    def get_points_for_meters( meters):
+    def get_points_for_meters(meters):
         if meters < 0:
             print('Количество метров не может быть отрицательным')
             return points
@@ -29,14 +29,11 @@ class PointsForMeters:
 
 class TotalPoints(PointsForPlace, PointsForMeters):
 
-    @staticmethod
-    def get_total_points(place, meters):
-        points = [
-            PointsForPlace.get_points_for_place(place),
-            PointsForMeters.get_points_for_meters(meters)
-        ]
-        total = sum(points)
-        return total
+    
+    def get_total_points(self, place, meters):
+        self.place = super().get_points_for_place(place)
+        self.meters = super().get_points_for_meters(meters)
+        return self.place + self.meters
 
 
 points_for_place = PointsForPlace()
