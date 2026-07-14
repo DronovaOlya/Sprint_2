@@ -13,9 +13,9 @@ class EmployeeSalary:
         return cls(name=name, rest_days=rest_days, hours=hours, email=email)
     
     @classmethod
-    def get_email(cls, name, rest_days):
+    def get_email(cls, name, rest_days, hours):
         email = f"{name}@email.com"
-        return cls(name=name, rest_days=rest_days, email=email)
+        return cls(name=name, rest_days=rest_days, email=email, hours=hours)
     
     @classmethod
     def set_hourly_payment(cls, new_hourly_payment):
@@ -29,7 +29,7 @@ class EmployeeSalary:
 
 employee = EmployeeSalary(name = "Иван", rest_days = 2)
 employee.hours = EmployeeSalary.get_hours(name = "Иван", rest_days = 2, email = None).hours
-employee.email = EmployeeSalary.get_email(name = "Иван", rest_days = 2).email
+employee.email = EmployeeSalary.get_email(name = "Иван", rest_days = 2, hours = None).email
 employee.set_hourly_payment(500)
 
 
